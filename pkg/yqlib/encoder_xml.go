@@ -90,7 +90,6 @@ func (e *xmlEncoder) Encode(writer io.Writer, node *CandidateNode) error {
 		if err != nil {
 			return err
 		}
-		return encoder.Flush()
 	default:
 		return fmt.Errorf("cannot encode %v to XML - only maps can be encoded", node.Tag)
 	}

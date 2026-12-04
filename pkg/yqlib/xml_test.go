@@ -327,7 +327,7 @@ var xmlScenarios = []formatScenario{
 		skipDoc:      true,
 		input:        "<mike>cat</mike>",
 		expression:   ".mike",
-		expected:     "cat",
+		expected:     "cat\n",
 		scenarioType: "roundtrip",
 	},
 	{
@@ -506,6 +506,14 @@ var xmlScenarios = []formatScenario{
 		input:        "cat: purrs",
 		expected:     "<cat>purrs</cat>\n",
 		scenarioType: "encode",
+	},
+	{
+		description:  "scalars are encoded on separate lines",
+		skipDoc:      true,
+		input:        "<a><b>x</b><b>y</b></a>\n",
+		expression:   `.a.b[]`,
+		expected:     "x\ny\n",
+		scenarioType: "roundtrip",
 	},
 	{
 		description:  "includes map tags",
